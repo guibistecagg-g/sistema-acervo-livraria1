@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gerenciador de Acervo — Livraria</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <h1>Gerenciador de Acervo para Livraria</h1>
+            <p>Controle de estoque, catálogo e indicadores em tempo real</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard de Indicadores -->
+        <section class="dashboard" aria-label="Indicadores do Acervo">
+            <article class="card">
+                <span class="card-label">Títulos Cadastrados</span>
+                <strong class="card-value" id="ind-titulos">0</strong>
+            </article>
+            <article class="card">
+                <span class="card-label">Total de Exemplares</span>
+                <strong class="card-value" id="ind-exemplares">0</strong>
+            </article>
+            <article class="card">
+                <span class="card-label">Valor Total do Acervo</span>
+                <strong class="card-value" id="ind-valor">R$ 0,00</strong>
+            </article>
+            <article class="card card-alerta">
+                <span class="card-label">Estoque Baixo (≤ 5 un.)</span>
+                <strong class="card-value" id="ind-baixo">0</strong>
+            </article>
+        </section>
+
+        <!-- Notificações -->
+        <div id="feedback" class="feedback hidden" role="alert"></div>
+
+        <!-- Formulário CRUD -->
+        <section class="panel">
+            <h2 id="form-titulo">Cadastrar Novo Livro</h2>
+            <form id="form-livro">
+                <input type="hidden" id="livro-id">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="titulo">Título *</label>
+                        <input type="text" id="titulo" required placeholder="Ex: Arquitetura Limpa">
+                    </div>
+                    <div class="form-group">
+                        <label for="autor">Autor *</label>
+                        <input type="text" id="autor" required placeholder="Ex: Robert C. Martin">
+                    </div>
+                    <div class="form-group">
+                        <label for="isbn">ISBN *</label>
+                        <input type="text" id="isbn" required placeholder="Ex: 978-8550804606">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoria">Categoria *</label>
+                        <select id="categoria" required>
+                            <option value="">Selecione...</option>
+                            <option value="Tecnologia">Tecnologia</option>
+                            <option value="Literatura Brasileira">Literatura Brasileira</option>
+                            <option value="Ficção Científica">Ficção Científica</option>
+                            <option value="Administração">Administração</option>
+                            <option value="História">História</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preco">Preço Unitário (R$) *</label>
+                        <input type="number" id="preco" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="quantidade">Quantidade em Estoque *</label>
+                        <input type="number" id="quantidade" min="0" required placeholder="0">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-salvar">Salvar Livro</button>
+                    <button type="button" class="btn btn-secondary hidden" id="btn-cancelar">Cancelar Edição</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Busca e Listagem -->
+        <section class="panel">
+            <div class="list-header">
+                <h2>Catálogo do Acervo</h2>
+                <div class="search-box">
+                    <input type="search" id="campo-busca" placeholder="Buscar por título, autor, ISBN ou categoria...">
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>ISBN</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-livros">
+                        <tr>
+                            <td colspan="8" class="empty-msg">Carregando acervo...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Projeto Acadêmico — Análise e Desenvolvimento de Sistemas | Desenvolvido por Guilherme Henrique Ferreira</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
